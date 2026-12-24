@@ -1,5 +1,5 @@
 baseURL = "https://blog.gabi.net.ar/"
-languageCode = "es"
+locale = "es"
 title = "Blog de rimoliga"
 
 [params]
