@@ -22,7 +22,7 @@ jobs:
       - name: Instalar Hugo
         uses: peaceiris/actions-hugo@v3
         with:
-          hugo-version: 'latest'
+          hugo-version: '0.173.1'
           extended: true
       - name: Convertir notas de Obsidian
         run: python3 scripts/obsidian_to_hugo.py

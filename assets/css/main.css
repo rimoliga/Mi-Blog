@@ -6,9 +6,9 @@
   font-display: swap;
 }
 
-/* Cada color va en par: día, noche (según el tema del sistema) */
+/* Cada color va en par: día, noche. El sitio va siempre oscuro; para seguir el tema del sistema, usar "color-scheme: light dark" */
 :root {
-  color-scheme: light dark;
+  color-scheme: dark;
   --fondo: light-dark(#ffffff, #0c2536);
   --tinta: light-dark(#0b2a3d, #eef7fc);
   --suave: light-dark(#44606f, #a9c4d3);
@@ -106,8 +106,6 @@ code { overflow-wrap: anywhere; }
 .fedi { background: var(--rojo); color: #fff; }
 .fedi a { color: inherit; }
 .rss .copiar { margin-top: 1.4rem; border: 1px solid var(--linea); }
-.rss .copiar button { background: #0b2a3d; }
-.rss .copiar button:hover { background: #1d4a63; }
 
 /* Posts en la portada */
 .posts { padding-block: clamp(2.8rem, 6vw, 5rem); }

@@ -21,7 +21,7 @@ vault/posts/       ← fuente de verdad de los posts (editar aquí)
 vault/adjuntos/    ← imágenes pegadas desde Obsidian
 vault/borradores/  ← notas privadas (nunca se publican)
 scripts/           ← obsidian_to_hugo.py (conversión en CI)
-assets/css/        ← estilos del sitio (con tema claro y oscuro)
+assets/css/        ← estilos del sitio (siempre oscuro)
 layouts/           ← plantillas Hugo con microformats2
 static/            ← webfinger, avatar, CNAME
 content/posts/     ← generado en CI, no editar ni versionar
