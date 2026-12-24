@@ -6,4 +6,4 @@ draft: false
 
 Blog personal de rimoliga, federado con el Fediverso vía [Bridgy Fed](https://fed.brid.gy).
 
-Puedes seguirme desde Mastodon o cualquier plataforma ActivityPub buscando `@blog.gabi.net.ar@blog.gabi.net.ar`.
+Podés seguirme desde Mastodon o cualquier plataforma ActivityPub buscando `@blog.gabi.net.ar@blog.gabi.net.ar`.

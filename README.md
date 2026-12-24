@@ -21,6 +21,7 @@ vault/posts/       ← fuente de verdad de los posts (editar aquí)
 vault/adjuntos/    ← imágenes pegadas desde Obsidian
 vault/borradores/  ← notas privadas (nunca se publican)
 scripts/           ← obsidian_to_hugo.py (conversión en CI)
+assets/css/        ← estilos del sitio (con tema claro y oscuro)
 layouts/           ← plantillas Hugo con microformats2
 static/            ← webfinger, avatar, CNAME
 content/posts/     ← generado en CI, no editar ni versionar
@@ -60,6 +61,13 @@ publish: true
 ```
 
 Las notas sin `publish: true` **nunca aparecen** en el sitio ni en el feed.
+
+## Portada
+
+Mientras no haya posts reales, la portada es una landing ("Este blog está por empezar").
+Cuando se publica el primero, aparece sola la lista de "Últimos posts".
+
+Las notas con `prueba: true` en el frontmatter se publican pero no aparecen en la portada.
 
 ## Wikilinks e imágenes
 

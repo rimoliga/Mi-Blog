@@ -3,15 +3,13 @@
 <head>
   {{ partial "head.html" . }}
 </head>
-<body>
-  <nav>
-    <a href="/">Inicio</a>
-    <a href="/about/">Acerca de</a>
-    <a href="/index.xml">RSS</a>
-  </nav>
+<body{{ if not .IsHome }} class="interior"{{ end }}>
+  {{ if not .IsHome }}{{ partial "nav.html" . }}{{ end }}
   {{ block "main" . }}{{ end }}
-  <footer>
-    <p><small>© {{ now.Year }} rimoliga · <a href="/index.xml">Feed RSS</a> · Federado vía <a href="https://fed.brid.gy">Bridgy Fed</a></small></p>
+  <footer class="pie">
+    <span>© {{ now.Year }} rimoliga</span>
+    <a href="/index.xml">Feed RSS</a>
+    <a href="https://fed.brid.gy">Federado vía Bridgy Fed</a>
   </footer>
 </body>
 </html>

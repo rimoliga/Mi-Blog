@@ -1,15 +1,73 @@
 {{ define "main" }}
-{{ partial "hcard.html" . }}
-<main class="h-feed">
-  <h1 class="p-name" style="display:none">{{ .Site.Title }}</h1>
-  {{ range first 20 (where .Site.RegularPages "Section" "posts") }}
-  <article class="h-entry">
-    <h2><a class="u-url p-name" href="{{ .Permalink }}">{{ .Title }}</a></h2>
-    <time class="dt-published" datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
-      {{ .Date.Format "2 Jan 2006" }}
-    </time>
-    <div class="p-summary">{{ .Summary }}</div>
-  </article>
+{{- /* Los posts con "prueba: true" no cuentan: mientras no haya otros, la portada queda en modo "por empezar". */ -}}
+{{ $posts := where (where site.RegularPages "Section" "posts") "Params.prueba" "ne" true }}
+<header class="portada">
+  {{ partial "nav.html" . }}
+  <div class="texto h-card">
+    <data class="u-photo" value="/avatar.jpg"></data>
+    <data class="p-note" value="{{ site.Params.description }}"></data>
+    {{ if $posts }}
+    <h1>El blog de rimoliga</h1>
+    <p>Soy <a class="p-name u-url" rel="me" href="{{ site.BaseURL }}">rimoliga</a>. Lo que escribo sale acá, y también lo podés leer desde Mastodon.</p>
+    {{ else }}
+    <h1>Este blog está por empezar</h1>
+    <p>Soy <a class="p-name u-url" rel="me" href="{{ site.BaseURL }}">rimoliga</a>. Todavía no publiqué nada. Cuando lo haga va a salir acá, y también lo vas a poder leer desde Mastodon.</p>
+    {{ end }}
+    <p class="rotulo">Seguime en el fediverso</p>
+    <div class="copiar">
+      <code>{{ site.Params.fediverso }}</code>
+      <button type="button" hidden>Copiar</button>
+    </div>
+  </div>
+  {{ partial "escena.html" . }}
+</header>
+<main>
+  {{ with $posts }}
+  <section class="posts h-feed">
+    <h2 class="p-name">Últimos posts</h2>
+    {{ range first 20 . }}
+    <article class="h-entry">
+      <h3><a class="u-url p-name" href="{{ .Permalink }}">{{ .Title }}</a></h3>
+      <time class="dt-published" datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format "02/01/2006" }}</time>
+      <div class="p-summary">{{ .Summary }}</div>
+    </article>
+    {{ end }}
+  </section>
   {{ end }}
+  <div class="seguir">
+    <section class="mitad fedi">
+      <h2>Si usás Mastodon</h2>
+      <ol>
+        <li>Copiá la dirección de arriba.</li>
+        <li>Pegala en el buscador de tu instancia.</li>
+        <li>Tocá Seguir. Los posts te llegan al inicio, como los de cualquier otra cuenta.</li>
+      </ol>
+      <p>Funciona igual en otras plataformas compatibles con ActivityPub.</p>
+    </section>
+    <section class="mitad rss">
+      <h2>Si preferís RSS</h2>
+      <p>Agregá esta dirección a tu lector. No hace falta tener cuenta en ningún lado.</p>
+      <div class="copiar">
+        <code>{{ "index.xml" | absURL }}</code>
+        <button type="button" hidden>Copiar</button>
+      </div>
+    </section>
+  </div>
 </main>
+<script>
+  for (const caja of document.querySelectorAll(".copiar")) {
+    const boton = caja.querySelector("button"), codigo = caja.querySelector("code");
+    boton.hidden = false;
+    boton.setAttribute("aria-live", "polite");
+    boton.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(codigo.textContent);
+        boton.textContent = "Copiado";
+        setTimeout(() => { boton.textContent = "Copiar"; }, 2000);
+      } catch {
+        getSelection().selectAllChildren(codigo);
+      }
+    });
+  }
+</script>
 {{ end }}

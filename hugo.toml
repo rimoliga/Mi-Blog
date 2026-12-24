@@ -5,6 +5,7 @@ title = "Blog de rimoliga"
 [params]
   author = "rimoliga"
   description = "Blog personal federado"
+  fediverso = "@blog.gabi.net.ar@blog.gabi.net.ar"
 
 [outputs]
   home = ["HTML", "RSS"]
