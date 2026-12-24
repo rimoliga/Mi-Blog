@@ -122,6 +122,11 @@ time { color: var(--suave); font-size: .95rem; }
 .interior main article + article { margin-top: 2.2rem; }
 .interior hr { border: 0; border-top: 1px solid var(--linea); margin: 2.5rem 0 1rem; }
 
+.interior code { background: light-dark(#e6f1f7, #16374b); padding: .15em .4em; border-radius: 3px; font-size: .9em; }
+.interior pre { background: light-dark(#e6f1f7, #16374b); border-radius: 6px; padding: 1rem; }
+.interior pre code { background: none; padding: 0; }
+.interior blockquote { border-left: 3px solid var(--linea); margin: 1.2rem 0; padding-left: 1rem; color: var(--suave); }
+
 .pie { background: #0b2a3d; color: #d5e6ef; padding-block: 1.6rem; display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; font-size: .95rem; }
 .pie a { color: inherit; }
 .pie span { margin-right: auto; }
